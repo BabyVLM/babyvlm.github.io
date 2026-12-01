@@ -1525,7 +1525,7 @@
         <div class="sch-vitals">
           <span><b>15</b> sessions</span>
           <span class="sch-dot"></span>
-          <span><b>8:50a&ndash;5:45p</b></span>
+          <span><b>8:00a&ndash;4:55p EST</b></span>
         </div>
 
         <div class="sch-filters" id="schFilters" role="group" aria-label="Filter the schedule by track">
@@ -1540,11 +1540,11 @@
         <!-- The tape: a ruler of real clock-time on the left, session
              blocks positioned & sized to their actual place in the day
              on the right. Both columns are driven off the same
-             minutes-since-8:50a → pixel scale, computed in schedule.js -->
+             minutes-since-8:00a → pixel scale, computed by the schedule script below -->
         <div class="sch-tape" id="schTape">
 
           <div class="sch-ruler" id="schRuler">
-            <div class="sch-tick sch-tick-lo" data-min="530"><time>8:50a</time></div>
+            <div class="sch-tick sch-tick-lo" data-min="480"><time>8a</time></div>
             <div class="sch-tick" data-min="540"><time>9a</time></div>
             <div class="sch-tick" data-min="600"><time>10a</time></div>
             <div class="sch-tick" data-min="660"><time>11a</time></div>
@@ -1553,124 +1553,123 @@
             <div class="sch-tick" data-min="840"><time>2p</time></div>
             <div class="sch-tick" data-min="900"><time>3p</time></div>
             <div class="sch-tick" data-min="960"><time>4p</time></div>
-            <div class="sch-tick" data-min="1020"><time>5p</time></div>
-            <div class="sch-tick sch-tick-lo" data-min="1065"><time>5:45p</time></div>
+            <div class="sch-tick sch-tick-lo" data-min="1015"><time>4:55p</time></div>
           </div>
 
           <div class="sch-blocks" id="schBlocks">
 
-            <div class="sch-item" data-type="session" data-start="530" data-dur="10">
+            <div class="sch-item" data-type="session" data-start="480" data-dur="10">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">8:50a &middot; 10 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">8:00a &middot; 10 min</span></div>
                 <h4>Opening Remarks</h4>
                 <span class="sch-who">Organizers</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="540" data-dur="35">
+            <div class="sch-item" data-type="invited" data-start="490" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">9:00a &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">8:10a &middot; 35 min</span></div>
                 <h4>Invited Talk 1</h4>
                 <span class="sch-who">Michael C. Frank &middot; Stanford</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="575" data-dur="35">
+            <div class="sch-item" data-type="invited" data-start="525" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">9:35a &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">8:45a &middot; 35 min</span></div>
                 <h4>Invited Talk 2</h4>
                 <span class="sch-who">Uri Hasson &middot; Princeton</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="oral" data-start="610" data-dur="30">
+            <div class="sch-item" data-type="oral" data-start="560" data-dur="30">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">10:10a &middot; 30 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">9:20a &middot; 30 min</span></div>
                 <h4>Oral Highlights 1</h4>
                 <span class="sch-who">Contributed papers</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="break" data-start="640" data-dur="20">
+            <div class="sch-item" data-type="break" data-start="590" data-dur="20">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">10:40a &middot; 20 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">9:50a &middot; 20 min</span></div>
                 <h4>Coffee Break</h4>
               </div>
             </div>
 
-            <div class="sch-item" data-type="poster" data-start="660" data-dur="60">
+            <div class="sch-item" data-type="poster" data-start="610" data-dur="60">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Posters</span><span class="sch-time-inline">11:00a &middot; 1h</span></div>
+                <div class="sch-row1"><span class="sch-type">Posters</span><span class="sch-time-inline">10:10a &middot; 1h</span></div>
                 <h4>Poster Session</h4>
                 <span class="sch-who">All accepted papers<br>Poster boards: A222&ndash;A224 / A322&ndash;A324, Hall C1</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="break" data-start="720" data-dur="90">
+            <div class="sch-item" data-type="break" data-start="670" data-dur="90">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">12:00p &middot; 1h 30m</span></div>
+                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">11:10a &middot; 1h 30m</span></div>
                 <h4>Lunch</h4>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="810" data-dur="35">
+            <div class="sch-item" data-type="invited" data-start="760" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">1:30p &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">12:40p &middot; 35 min</span></div>
                 <h4>Invited Talk 3</h4>
                 <span class="sch-who">Freda Shi &middot; U Waterloo</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="845" data-dur="35">
+            <div class="sch-item" data-type="invited" data-start="795" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">2:05p &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">1:15p &middot; 35 min</span></div>
                 <h4>Invited Talk 4</h4>
                 <span class="sch-who">Kristen Grauman &middot; UT Austin</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="session" data-start="880" data-dur="35">
+            <div class="sch-item" data-type="session" data-start="830" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">2:40p &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">1:50p &middot; 35 min</span></div>
                 <h4>BabyVLM: Kickoff &amp; Tutorial</h4>
                 <span class="sch-who">Organizers</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="break" data-start="915" data-dur="15">
+            <div class="sch-item" data-type="break" data-start="865" data-dur="15">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">3:15p &middot; 15 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Break</span><span class="sch-time-inline">2:25p &middot; 15 min</span></div>
                 <h4>Coffee Break</h4>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="930" data-dur="35">
+            <div class="sch-item" data-type="invited" data-start="880" data-dur="35">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">3:30p &middot; 35 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">2:40p &middot; 35 min</span></div>
                 <h4>Invited Talk 5</h4>
                 <span class="sch-who">TBD</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="oral" data-start="965" data-dur="30">
+            <div class="sch-item" data-type="oral" data-start="915" data-dur="30">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">4:05p &middot; 30 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">3:15p &middot; 30 min</span></div>
                 <h4>Oral Highlights 2</h4>
                 <span class="sch-who">Contributed papers</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="995" data-dur="60">
+            <div class="sch-item" data-type="invited" data-start="945" data-dur="60">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Panel</span><span class="sch-time-inline">4:35p &middot; 1h</span></div>
+                <div class="sch-row1"><span class="sch-type">Panel</span><span class="sch-time-inline">3:45p &middot; 1h</span></div>
                 <h4>Panel: Closing the Data Efficiency Gap</h4>
                 <span class="sch-who">Panelists</span>
               </div>
             </div>
 
-            <div class="sch-item" data-type="session" data-start="1055" data-dur="10">
+            <div class="sch-item" data-type="session" data-start="1005" data-dur="10">
               <div class="sch-card">
-                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">5:35p &middot; 10 min</span></div>
+                <div class="sch-row1"><span class="sch-type">Session</span><span class="sch-time-inline">4:45p &middot; 10 min</span></div>
                 <h4>Paper Award &amp; Closing Remarks</h4>
                 <span class="sch-who">Organizers</span>
               </div>
