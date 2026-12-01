@@ -158,7 +158,13 @@
     }
 
     /* ---- Bios / program committee: fix white text + pastel box ---- */
-    #organizers { --default-color: #211f45; }   /* .speakers forces white; restore dark text here */
+    #organizers, #speakers { --default-color: #211f45; }   /* .speakers forces white; restore dark text here */
+    #speakers .member > img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center top;
+    }
     .pastel-box {
       background: #f4f1fd;                       /* pastel lavender */
       border: 1px solid #e4ddf7;
@@ -1368,7 +1374,7 @@
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Michael C. Frank</h4>
-                  <span>Stanford University (confirmed)</span>
+                  <span>Stanford University</span>
                 </div>
               </div>
             </div>
@@ -1376,11 +1382,11 @@
 
           <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="150">
             <div class="member">
-              <img src="assets/img/people/hasson.jpg" class="img-fluid" alt="Uri Hasson">
+              <img src="assets/img/people/hasson.png" class="img-fluid" alt="Uri Hasson">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Uri Hasson</h4>
-                  <span>Princeton University (confirmed)</span>
+                  <span>Princeton University</span>
                 </div>
               </div>
             </div>
@@ -1392,7 +1398,7 @@
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Freda Shi</h4>
-                  <span>University of Waterloo (confirmed)</span>
+                  <span>University of Waterloo</span>
                 </div>
               </div>
             </div>
@@ -1404,7 +1410,19 @@
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Kristen Grauman</h4>
-                  <span>UT Austin (confirmed)</span>
+                  <span>UT Austin</span>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Team Member -->
+
+          <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="member">
+              <img src="assets/img/people/lake.png" class="img-fluid" alt="Brenden Lake">
+              <div class="member-info">
+                <div class="member-info-content">
+                  <h4>Brenden Lake</h4>
+                  <span>Princeton University</span>
                 </div>
               </div>
             </div>
