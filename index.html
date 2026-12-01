@@ -296,6 +296,20 @@
     }
     .hero-modalities i { font-size: 16px; }
 
+    .hero-details {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px;
+      margin-top: 20px; color: #fff; font-size: 15px; font-weight: 600;
+    }
+    .hero-details span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-details i { color: #c8bfff; }
+    .venue-details {
+      display: grid; gap: 12px; margin-top: 22px; padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 14px;
+      background: rgba(26, 24, 54, 0.72); color: #fff;
+    }
+    .venue-details div { display: flex; align-items: baseline; gap: 10px; }
+    .venue-details i { color: #c8bfff; }
+
     /* Icons on section titles */
     .section-title h2 i { color: var(--accent-color); margin-right: 10px; font-size: 0.85em; }
 
@@ -924,6 +938,11 @@
           How can we get multimodal models to learn as efficiently as human infants?
         </h3>
         <span class="neurips-badge" data-aos="fade-up" data-aos-delay="300">NeurIPS 2026 &middot; Atlanta, Georgia, USA</span>
+        <div class="hero-details">
+          <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Sunday, December 13, 2026</span>
+          <span><i class="bi bi-clock" aria-hidden="true"></i> 8:00 AM&ndash;5:00 PM EST</span>
+          <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Room C211&ndash;213</span>
+        </div>
         <div class="hero-modalities" data-aos="fade-up" data-aos-delay="400">
           <span><i class="bi bi-eye"></i> Vision</span>
           <span><i class="bi bi-chat-dots"></i> Language</span>
@@ -1113,7 +1132,7 @@
             <div class="d-what">Camera ready version</div>
           </div>
           <div class="date-card" data-aos="fade-up" data-aos-delay="500">
-            <div class="d-when">NeurIPS 2026</div>
+            <div class="d-when">Dec 13, 2026</div>
             <div class="d-what">Workshop day, Atlanta</div>
           </div>
         </div>
@@ -1583,7 +1602,7 @@
               <div class="sch-card">
                 <div class="sch-row1"><span class="sch-type">Posters</span><span class="sch-time-inline">11:00a &middot; 1h</span></div>
                 <h4>Poster Session</h4>
-                <span class="sch-who">All accepted papers</span>
+                <span class="sch-who">All accepted papers<br>Poster boards: A222&ndash;A224 / A322&ndash;A324, Hall C1</span>
               </div>
             </div>
 
@@ -1690,7 +1709,12 @@
                 <p>NeurIPS is expected to take place at the <strong>Georgia World Congress Center</strong> in downtown
                   Atlanta. The airport (ATL) is one of the world's best-connected hubs, and the venue sits near
                   Centennial Olympic Park, the Georgia Aquarium, and ample hotels.</p>
-                <p><em>Exact room and session details will be announced closer to the workshop.</em></p>
+                <div class="venue-details">
+                  <div><i class="bi bi-calendar-event" aria-hidden="true"></i><span><strong>Date:</strong> Sunday, December 13, 2026</span></div>
+                  <div><i class="bi bi-clock" aria-hidden="true"></i><span><strong>Time:</strong> 8:00 AM&ndash;5:00 PM EST</span></div>
+                  <div><i class="bi bi-door-open" aria-hidden="true"></i><span><strong>Workshop room:</strong> C211&ndash;213</span></div>
+                  <div><i class="bi bi-pin-map" aria-hidden="true"></i><span><strong>Poster boards:</strong> A222&ndash;A224 / A322&ndash;A324, Hall C1</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -1860,7 +1884,7 @@
           </div>
 
           <div class="paper-card" data-aos="fade-up" data-aos-delay="400">
-            <a href="https://drive.google.com/file/d/1q_upl5emVolyPdxfB99SDtraywUw3VZ1/view?usp=share_link" target="_blank" rel="noopener">MindTopo: Can Foundation Models Reason in Topological Space?</a>
+            <a href="https://mind-topo.github.io/" target="_blank" rel="noopener">MindTopo: Can Foundation Models Reason in Topological Space?</a>
             <div class="paper-authors">Yunfei Ge, Anbang Liu, Qineng Wang, Johnalbert Garnica, Jianwen Lyu, Zihan Wang, Reuben Tan, Jianfeng Gao, Ruohan Zhang, Yining Hong, Jiajun Wu, Manling Li</div>
           </div>
 
@@ -1942,7 +1966,6 @@
             © Copyright <strong><span>BabyVLM 2026</span></strong>. All Rights Reserved.
           </div>
           <div class="credits">
-            Prefer a different look? View the <a href="/alternate/">alternate layout</a>.<br>
             Site made by <a href="https://www.cst.cam.ac.uk/people/sas245" target="_blank" rel="noopener">Suchir Salhan</a>.<br>
             <!-- All the links in the footer should remain intact. -->
             <!-- You can delete the links only if you purchased the pro version. -->
