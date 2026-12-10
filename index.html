@@ -165,6 +165,43 @@
       object-fit: cover;
       object-position: center top;
     }
+
+    /* ---- Invited speakers: zero-height flex line break for the 4 + 3 layout ---- */
+    #speakers .speaker-row-break { flex: 0 0 100%; width: 100%; height: 0; margin: 0; padding: 0; }
+
+    /* ---- Invited speakers: whole card links to the speaker's homepage ---- */
+    #speakers .member {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    #speakers .member > img { transition: filter 0.25s ease; }
+    /* Stretch the name link over the full card so the photo is clickable too. */
+    #speakers .member h4 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    #speakers .member h4 a::before {
+      content: "\2197";                      /* ↗ external-link cue, shown on hover */
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.92); color: var(--accent-color);
+      font-size: 15px; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(33, 31, 69, 0.18);
+      opacity: 0; transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #speakers .member:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 32px color-mix(in srgb, var(--accent-color), transparent 72%);
+    }
+    #speakers .member:hover > img { filter: brightness(1.05) saturate(1.08); }
+    #speakers .member:hover h4 a { color: var(--accent-color); }
+    #speakers .member:hover h4 a::before,
+    #speakers .member:has(h4 a:focus-visible) h4 a::before { opacity: 1; transform: scale(1); }
+    #speakers .member:active { transform: translateY(-2px) scale(0.97); transition-duration: 0.08s; }
+    #speakers .member:has(h4 a:focus-visible) { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+    #speakers .member h4 a:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      #speakers .member, #speakers .member h4 a::before { transition: none; }
+      #speakers .member:hover, #speakers .member:active { transform: none; }
+    }
     .pastel-box {
       background: #f4f1fd;                       /* pastel lavender */
       border: 1px solid #e4ddf7;
@@ -196,9 +233,7 @@
       --c-poster:  #e0794b;
       --c-break:   #3a9d6d;
       --c-session: #8b88ab;
-      --px-per-min: 2.8;   /* kept in sync with PX_PER_MIN in the schedule script below */
     }
-    #schedule .sub-heading { font-style: normal; color: color-mix(in srgb, var(--default-color), transparent 22%); font-size: 16px; }
 
     /* Eyebrow strip: the day's vitals at a glance — a fact, not decoration */
     .sch-vitals { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin: 2px 0 30px; font-family: var(--sch-mono); font-size: 16px; color: #9c99bd; }
@@ -250,7 +285,7 @@
 
     .sch-card { position: relative; height: 100%; min-height: 100%; background: #fff; border: 1px solid var(--sch-line); border-left: 2.5px solid var(--tc); border-radius: 0 8px 8px 0; padding: 7px 16px; display: flex; flex-direction: column; justify-content: center; gap: 1px; overflow: hidden; box-shadow: 0 1px 2px rgba(33,31,69,0.04), 0 6px 16px rgba(33,31,69,0.05);
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.2s ease; }
-    .sch-item:hover .sch-card, .sch-item:focus-within .sch-card { background: color-mix(in srgb, var(--tc), #fff 94%); border-color: color-mix(in srgb, var(--tc), #fff 45%); transform: translateX(3px); box-shadow: 0 2px 4px rgba(33,31,69,0.05), 0 14px 30px color-mix(in srgb, var(--tc), transparent 82%); }
+    .sch-item:hover .sch-card, .sch-item:has(.sch-card:focus-visible) .sch-card { background: color-mix(in srgb, var(--tc), #fff 94%); border-color: color-mix(in srgb, var(--tc), #fff 45%); transform: translateX(3px); box-shadow: 0 2px 4px rgba(33,31,69,0.05), 0 14px 30px color-mix(in srgb, var(--tc), transparent 82%); }
     .sch-item:hover::before { box-shadow: 0 0 0 3px #f7f6fe, 0 0 12px 2px color-mix(in srgb, var(--tc), transparent 40%); }
 
     .sch-row1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -260,13 +295,45 @@
     .sch-card h4 { font-family: var(--sch-display); font-size: 17px; font-weight: 600; color: var(--heading-color); margin: 1px 0 0; line-height: 1.3; }
     .sch-who { font-family: var(--default-font); font-size: 14px; color: #6b6788; }
 
-    /* Compact blocks (≤ 20min) collapse to a single legible line. Row
-       direction flips which axis is which, so justify-content (inherited
-       as "center", meant to vertically centre the stacked column layout)
-       must be reset to flex-start or it centres the row horizontally instead. */
-    .sch-item.sch-compact .sch-card { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 16px; }
-    .sch-item.sch-compact h4 { font-size: 15px; margin: 0; }
-    .sch-item.sch-compact .sch-who { display: none; }
+    /* Expandable talks: the card toggles an abstract panel beneath it.
+       JS sets the card's height from its duration and pushes every later
+       block (and ruler tick) down by the open panel's height. */
+    .sch-expandable .sch-card { cursor: pointer; padding-left: 50px; user-select: none; }
+    .sch-caret {
+      position: absolute; left: 14px; top: 50%; width: 24px; height: 24px; margin-top: -12px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--tc), #fff 88%); color: var(--tc); font-size: 13px;
+      transition: transform 0.25s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .sch-caret i { line-height: 1; -webkit-text-stroke: 0.6px currentColor; }
+    .sch-expandable:hover .sch-caret { background: var(--tc); color: #fff; }
+    .sch-expandable .sch-card[aria-expanded="true"] .sch-caret { transform: rotate(90deg); background: var(--tc); color: #fff; }
+    .sch-expandable .sch-card:active { transform: translateX(3px) scale(0.99); }
+    .sch-expandable .sch-card:focus-visible { outline: 2px solid var(--tc); outline-offset: 2px; }
+    .sch-expandable .sch-card[aria-expanded="true"] { background: color-mix(in srgb, var(--tc), #fff 94%); border-color: color-mix(in srgb, var(--tc), #fff 45%); }
+
+    .sch-abstract { height: 0; overflow: hidden; visibility: hidden; transition: height 0.3s ease, visibility 0s linear 0.3s; }
+    .sch-abstract.sch-open { visibility: visible; transition: height 0.3s ease, visibility 0s; }
+    /* margin-top is the gap under the card; JS adds it (PANEL_GAP) to the measured height */
+    .sch-abstract-inner { margin-top: 8px; background: #fff; border: 1px solid color-mix(in srgb, var(--tc), #fff 60%); border-left: 2.5px solid var(--tc); border-radius: 0 8px 8px 0; padding: 16px 20px; box-shadow: 0 6px 16px rgba(33,31,69,0.05); }
+    .sch-abstract-inner > * { margin: 0; }
+    .sch-animated .sch-item, .sch-animated .sch-tick { transition: top 0.3s ease; }
+    .sch-animated .sch-ruler, .sch-animated .sch-blocks { transition: height 0.3s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .sch-animated .sch-item, .sch-animated .sch-tick, .sch-animated .sch-ruler, .sch-animated .sch-blocks,
+      .sch-abstract, .sch-abstract.sch-open, .sch-caret { transition: none; }
+    }
+    .sch-talk-title { font-family: var(--sch-display); font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--heading-color); }
+    .sch-abstract-inner p { font-family: var(--default-font); font-size: 14.5px; line-height: 1.7; color: #4f4b6b; }
+    .sch-abstract-inner .sch-talk-title + p, .sch-abstract-inner p + p { margin-top: 10px; }
+    /* Oral highlights: numbered list of the session's papers */
+    .sch-papers { list-style: none; counter-reset: paper; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .sch-papers li { counter-increment: paper; position: relative; padding-left: 30px; }
+    .sch-papers li::before { content: counter(paper); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--tc), #fff 86%); color: var(--tc); font-family: var(--sch-mono); font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    .sch-paper-title { display: block; font-family: var(--sch-display); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--heading-color); }
+    .sch-paper-title a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--tc), var(--tc)); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.25s ease, color 0.16s ease; }
+    .sch-paper-title a:hover { color: var(--tc); background-size: 100% 1.5px; }
+    .sch-paper-authors { display: block; margin-top: 2px; font-family: var(--default-font); font-size: 13.5px; line-height: 1.5; color: #6b6788; }
 
     /* Enter / re-stagger animation — armed by JS so items rest hidden until in view */
     .sch-ready .sch-item:not(.sch-in) { opacity: 0; }
@@ -279,8 +346,6 @@
       .sch-tape { grid-template-columns: 46px 1fr; gap: 12px; }
       .sch-tick time { font-size: 11.5px; }
       .sch-card h4 { font-size: 15.5px; }
-      .sch-item.sch-compact .sch-card { flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 14px; }
-      .sch-item.sch-compact h4 { font-size: 14px; }
     }
 
     /* ---- Thematic touches ---- */
@@ -1112,7 +1177,7 @@
               <img src="assets/img/people/frank.jpg" class="img-fluid" alt="Michael C. Frank">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Michael C. Frank</h4>
+                  <h4><a href="https://web.stanford.edu/~mcfrank/" target="_blank" rel="noopener">Michael C. Frank</a></h4>
                   <span>Stanford University</span>
                 </div>
               </div>
@@ -1124,7 +1189,7 @@
               <img src="assets/img/people/raviv.jpg" class="img-fluid" alt="Hadas Raviv">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Hadas Raviv</h4>
+                  <h4><a href="https://hadas.github.io/" target="_blank" rel="noopener">Hadas Raviv</a></h4>
                   <span>Princeton University</span>
                 </div>
               </div>
@@ -1136,7 +1201,7 @@
               <img src="assets/img/people/hasson.png" class="img-fluid" alt="Uri Hasson">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Uri Hasson</h4>
+                  <h4><a href="https://hassonlab.princeton.edu/members/uri-hasson/" target="_blank" rel="noopener">Uri Hasson</a></h4>
                   <span>Princeton University</span>
                 </div>
               </div>
@@ -1162,19 +1227,22 @@
               <img src="assets/img/people/an.jpg" class="img-fluid" alt="Joungbin An">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Joungbin An</h4>
+                  <h4><a href="https://sites.google.com/view/joungbinan/" target="_blank" rel="noopener">Joungbin An</a></h4>
                   <span>UT Austin</span>
                 </div>
               </div>
             </div>
           </div><!-- End Team Member -->
 
+          <!-- Desktop: force a 4 + 3 layout -->
+          <div class="speaker-row-break d-none d-xl-block" aria-hidden="true"></div>
+
           <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
             <div class="member">
               <img src="assets/img/people/grauman.jpg" class="img-fluid" alt="Kristen Grauman">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Kristen Grauman</h4>
+                  <h4><a href="https://www.cs.utexas.edu/~grauman/" target="_blank" rel="noopener">Kristen Grauman</a></h4>
                   <span>UT Austin</span>
                 </div>
               </div>
@@ -1186,8 +1254,20 @@
               <img src="assets/img/people/lake.png" class="img-fluid" alt="Brenden Lake">
               <div class="member-info">
                 <div class="member-info-content">
-                  <h4>Brenden Lake</h4>
+                  <h4><a href="https://www.cs.princeton.edu/~bl8144/" target="_blank" rel="noopener">Brenden Lake</a></h4>
                   <span>Princeton University</span>
+                </div>
+              </div>
+            </div>
+          </div><!-- End Team Member -->
+
+          <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="member">
+              <img src="assets/img/people/dupoux.jpg" class="img-fluid" alt="Emmanuel Dupoux">
+              <div class="member-info">
+                <div class="member-info-content">
+                  <h4><a href="http://www.lscp.net/persons/dupoux/indexfr.html" target="_blank" rel="noopener">Emmanuel Dupoux</a></h4>
+                  <span>EHESS &amp; Meta</span>
                 </div>
               </div>
             </div>
@@ -1262,12 +1342,10 @@
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2><i class="bi bi-calendar2-week"></i>Tentative Schedule</h2>
+        <h2><i class="bi bi-calendar2-week"></i>Schedule</h2>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <p class="sub-heading">All talks include a Q&amp;A. Schedule is tentative and subject to change.</p>
-
         <div class="sch-vitals">
           <span><b>13</b> sessions</span>
           <span class="sch-dot"></span>
@@ -1286,15 +1364,7 @@
         <div class="sch-tape" id="schTape">
 
           <div class="sch-ruler" id="schRuler">
-            <div class="sch-tick sch-tick-lo" data-min="540"><time>9a</time></div>
-            <div class="sch-tick" data-min="600"><time>10a</time></div>
-            <div class="sch-tick" data-min="660"><time>11a</time></div>
-            <div class="sch-tick" data-min="720"><time>12p</time></div>
-            <div class="sch-tick" data-min="780"><time>1p</time></div>
-            <div class="sch-tick" data-min="840"><time>2p</time></div>
-            <div class="sch-tick" data-min="900"><time>3p</time></div>
-            <div class="sch-tick" data-min="960"><time>4p</time></div>
-            <div class="sch-tick sch-tick-lo" data-min="1005"><time>4:45p</time></div>
+            <!-- One tick per block start, generated by the schedule script -->
           </div>
 
           <div class="sch-blocks" id="schBlocks">
@@ -1307,19 +1377,34 @@
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="550" data-dur="35">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="invited" data-start="550" data-dur="35">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="talk-lake">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">9:10a &middot; 35 min</span></div>
-                <h4>Freda Shi</h4>
-                <span class="sch-who">University of Waterloo</span>
+                <h4>Brenden Lake</h4>
+                <span class="sch-who">Princeton University</span>
+              </div>
+              <div class="sch-abstract" id="talk-lake" role="region" aria-label="Talk abstract: Brenden Lake">
+                <div class="sch-abstract-inner">
+                  <h5 class="sch-talk-title">Title: TBD</h5>
+                  <p>Abstract: TBD</p>
+                </div>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="585" data-dur="35">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="invited" data-start="585" data-dur="35">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="talk-raviv-hasson">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">9:45a &middot; 35 min</span></div>
-                <h4>Uri Hasson</h4>
+                <h4>Hadas Raviv &amp; Uri Hasson</h4>
                 <span class="sch-who">Princeton University</span>
+              </div>
+              <div class="sch-abstract" id="talk-raviv-hasson" role="region" aria-label="Talk abstract: Hadas Raviv and Uri Hasson">
+                <div class="sch-abstract-inner">
+                  <h5 class="sch-talk-title">The First 1,000 Days: Modeling Language Learning from Individual Children’s Everyday Experience</h5>
+                  <p>How do children learn the sounds and word forms of their language from the speech they hear day after day? In this talk, I will present a framework that brings together dense measurements of individual children’s experience and behavior with computational models of learning. Using continuous recordings from the First 1,000 Days Project, we isolated thousands of hours of everyday speech for each of eight children. We then trained a model on each child’s language experience. Each model began with no prior linguistic knowledge and learned incrementally, encountering speech in the same order as the child.</p>
+                  <p>The models developed phoneme-like representations and representations of word forms at a pace that tracked each child’s own learning. The same framework generalized across all eight children, with variation in a few interpretable learning parameters capturing differences in their trajectories. Learning depended on both dense daily sampling of the speech children heard and the models’ ability to revisit recent input through replay. More broadly, this approach offers a framework for testing whether common learning mechanisms can explain individual trajectories of language development and for comparing alternative hypotheses against each child’s observed learning trajectory.</p>
+                </div>
               </div>
             </div>
 
@@ -1330,19 +1415,45 @@
               </div>
             </div>
 
-            <div class="sch-item" data-type="oral" data-start="640" data-dur="30">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="oral" data-start="640" data-dur="30">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="oral-1">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">10:40a &middot; 30 min</span></div>
                 <h4>Oral Highlights 1</h4>
-                <span class="sch-who">Contributed papers</span>
+                <span class="sch-who">3 contributed papers</span>
+              </div>
+              <div class="sch-abstract" id="oral-1" role="region" aria-label="Oral Highlights 1 papers">
+                <div class="sch-abstract-inner">
+                  <ol class="sch-papers">
+                    <li>
+                      <span class="sch-paper-title"><a href="https://drive.google.com/file/d/1h3bxs_5FQX-g68Bm6INSzJd5Q2qz8WP-/view?usp=sharing" target="_blank" rel="noopener">Continual Visual and Verbal Learning Through a Child’s Egocentric Input</a></span>
+                      <span class="sch-paper-authors">Xiaoyang Jiang, Yanlai Yang, Kenneth A. Norman, Brenden Lake, Mengye Ren</span>
+                    </li>
+                    <li>
+                      <span class="sch-paper-title"><a href="https://drive.google.com/file/d/1qVFkx4spJQqzXgZrTaczMNXHKABCg1LM/view?usp=sharing" target="_blank" rel="noopener">Give the Model a Finger: Developmentally Aligned Evaluation of Counting in Vision-Language Models</a></span>
+                      <span class="sch-paper-authors">Yingxin Jia, Hui Geng, Wenxin Yang, Mohan Zhang</span>
+                    </li>
+                    <li>
+                      <span class="sch-paper-title"><a href="https://mind-topo.github.io/" target="_blank" rel="noopener">MindTopo: Can Foundation Models Reason in Topological Space?</a></span>
+                      <span class="sch-paper-authors">Yunfei Ge, Anbang Liu, Qineng Wang, Johnalbert Garnica, Jianwen Lyu, Zihan Wang, Reuben Tan, Jianfeng Gao, Ruohan Zhang, Yining Hong, Jiajun Wu, Manling Li</span>
+                    </li>
+                  </ol>
+                </div>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="670" data-dur="35">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="invited" data-start="670" data-dur="35">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="talk-frank">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">11:10a &middot; 35 min</span></div>
                 <h4>Michael C. Frank</h4>
                 <span class="sch-who">Stanford University</span>
+              </div>
+              <div class="sch-abstract" id="talk-frank" role="region" aria-label="Talk abstract: Michael C. Frank">
+                <div class="sch-abstract-inner">
+                  <h5 class="sch-talk-title">Data efficiency in children and language models</h5>
+                  <p>AI models show intriguing emergent behaviors, yet they require immense amounts of data. For example, in the domain of language, they are trained on at least three to four &ndash; and sometimes as many as six &ndash; orders of magnitude more words than human children. What accounts for the vast difference in data efficiency between kids and models? I will describe steps towards a paradigm in which we can address this question, including the use of child language and egocentric video data for model training, and the use of developmental data for model evaluation. Our goal is a data-driven framework for using AI models to explore the nature of children’s early learning.</p>
+                </div>
               </div>
             </div>
 
@@ -1354,19 +1465,46 @@
               </div>
             </div>
 
-            <div class="sch-item" data-type="oral" data-start="840" data-dur="30">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="oral" data-start="840" data-dur="30">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="oral-2">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Oral highlights</span><span class="sch-time-inline">2:00p &middot; 30 min</span></div>
                 <h4>Oral Highlights 2</h4>
-                <span class="sch-who">Contributed papers</span>
+                <span class="sch-who">3 contributed papers</span>
+              </div>
+              <div class="sch-abstract" id="oral-2" role="region" aria-label="Oral Highlights 2 papers">
+                <div class="sch-abstract-inner">
+                  <ol class="sch-papers">
+                    <li>
+                      <span class="sch-paper-title"><a href="https://arxiv.org/pdf/2611.18979" target="_blank" rel="noopener">Probing Where Surprise Happens: Localized Violation-of-Expectation Evaluation of Video World Models</a></span>
+                      <span class="sch-paper-authors">Yanbin Xu, Ming Bo Cai</span>
+                    </li>
+                    <li>
+                      <span class="sch-paper-title"><a href="https://arxiv.org/pdf/2605.08412" target="_blank" rel="noopener">SYNCR: A Cross-Video Reasoning Benchmark with Synthetic Grounding</a></span>
+                      <span class="sch-paper-authors">Sara Ghazanfari, Siddharth Garg, Prashanth Krishnamurthy, Farshad Khorrami</span>
+                    </li>
+                    <li>
+                      <span class="sch-paper-title">Perception, Not Reasoning, Limits Visual False-Belief in Vision-Language Models</span>
+                      <span class="sch-paper-authors">Mohamed Rayan Barhdadi, Syed Talal Wasim, Jürgen Gall, Erchin Serpedin, Hasan Kurban</span>
+                    </li>
+                  </ol>
+                </div>
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="870" data-dur="35">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="invited" data-start="870" data-dur="35">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="talk-an-grauman">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">2:30p &middot; 35 min</span></div>
-                <h4>Kristen Grauman</h4>
+                <h4>Joungbin An &amp; Kristen Grauman</h4>
                 <span class="sch-who">UT Austin</span>
+              </div>
+              <div class="sch-abstract" id="talk-an-grauman" role="region" aria-label="Talk abstract: Joungbin An and Kristen Grauman">
+                <div class="sch-abstract-inner">
+                  <h5 class="sch-talk-title">A Closer Look or a Second Thought? Adaptive Effort in Video Models</h5>
+                  <p>Imagine watching someone hide a toy under a cup and shuffle the cups. Reading the label on the cup takes a close look at one moment. Figuring out where the toy ended up requires tracking that cup through every swap. How can a video-language model decide which kind of effort a question calls for?</p>
+                  <p>I’ll present two approaches to adaptive video understanding. AdaAlloc uses the question to divide a fixed visual-token budget between an overview of a long video and higher-resolution views of selected moments. VLoop, inspired by mental imagery, encodes the video once and refines its interpretation by reasoning over the same frames again. It learns when another reasoning step is worthwhile and when to stop. If a closer look or a second thought can help a model answer a question, could it also help the model learn more from the same visual experience?</p>
+                </div>
               </div>
             </div>
 
@@ -1377,11 +1515,18 @@
               </div>
             </div>
 
-            <div class="sch-item" data-type="invited" data-start="925" data-dur="35">
-              <div class="sch-card">
+            <div class="sch-item sch-expandable" data-type="invited" data-start="925" data-dur="35">
+              <div class="sch-card" role="button" tabindex="0" aria-expanded="false" aria-controls="talk-dupoux">
+                <span class="sch-caret" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                 <div class="sch-row1"><span class="sch-type">Invited</span><span class="sch-time-inline">3:25p &middot; 35 min</span></div>
-                <h4>Brenden Lake</h4>
-                <span class="sch-who">Princeton University</span>
+                <h4>Emmanuel Dupoux</h4>
+                <span class="sch-who">EHESS &amp; Meta</span>
+              </div>
+              <div class="sch-abstract" id="talk-dupoux" role="region" aria-label="Talk abstract: Emmanuel Dupoux">
+                <div class="sch-abstract-inner">
+                  <h5 class="sch-talk-title">Title: TBD</h5>
+                  <p>Abstract: TBD</p>
+                </div>
               </div>
             </div>
 
@@ -2042,9 +2187,8 @@
     })();
   </script>
 
-  <!-- Schedule: the Program Tape — proportional time-ruler layout,
-       track filtering, staggered reveal. PX_PER_MIN must match the
-       --px-per-min custom property set on #schedule in the CSS. -->
+  <!-- Schedule: the Program Tape — equal-height rows with a start-time
+       ruler, expandable talk abstracts, track filtering, staggered reveal. -->
   <script>
   (function () {
     const tape   = document.getElementById('schTape');
@@ -2053,32 +2197,90 @@
     const filterBar = document.getElementById('schFilters');
     if (!tape || !ruler || !blocks || !filterBar) return;
 
-    const PX_PER_MIN = 2.8;
-    const COMPACT_MAX_DUR = 20;   // minutes; shorter items collapse to one line
+    const ROW_PX = 98;            // every block gets the same height, whatever its length
+    const PANEL_GAP = 8;          // px; must match .sch-abstract-inner's margin-top
 
-    const items = Array.from(blocks.querySelectorAll('.sch-item'));
-    const ticks = Array.from(ruler.querySelectorAll('.sch-tick'));
+    const items = Array.from(blocks.querySelectorAll('.sch-item'))
+                       .sort((a, b) => a.dataset.start - b.dataset.start);
     const filters = Array.from(filterBar.querySelectorAll('.sch-filter'));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const dayStart = Math.min(...items.map(it => +it.dataset.start));
     const dayEnd = Math.max(...items.map(it => +it.dataset.start + +it.dataset.dur));
-    const totalPx = (dayEnd - dayStart) * PX_PER_MIN;
-    ruler.style.height = totalPx + 'px';
-    blocks.style.height = totalPx + 'px';
 
-    // Position every session block by its real start time & duration.
     items.forEach(it => {
-      const start = +it.dataset.start, dur = +it.dataset.dur;
-      it.style.top = ((start - dayStart) * PX_PER_MIN) + 'px';
-      it.style.height = (dur * PX_PER_MIN) + 'px';
-      it.classList.toggle('sch-compact', dur <= COMPACT_MAX_DUR);
+      const card = it.querySelector('.sch-card');
+      card.style.height = card.style.minHeight = ROW_PX + 'px';
     });
 
-    // Position every hour tick on the same scale.
-    ticks.forEach(t => {
-      const min = +t.dataset.min;
-      t.style.top = ((min - dayStart) * PX_PER_MIN) + 'px';
+    // Ruler: one tick per block start (plus the day's end), level with the
+    // top of that block. "13:05" → "1:05p".
+    const fmt = m => {
+      const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
+      return (((h + 11) % 12) + 1) + ':' + mm + (h < 12 ? 'a' : 'p');
+    };
+    const ticks = items.map(it => +it.dataset.start).concat(dayEnd).map((min, i) => {
+      const t = document.createElement('div');
+      t.className = 'sch-tick';
+      t.dataset.row = i;                 // row index; the end tick sits after the last row
+      const time = document.createElement('time');
+      time.textContent = fmt(min);
+      t.appendChild(time);
+      ruler.appendChild(t);
+      return t;
+    });
+
+    // Extra vertical space taken by an open abstract panel (0 when closed).
+    function extraOf(it) {
+      const card = it.querySelector('.sch-card[aria-expanded="true"]');
+      if (!card) return 0;
+      return it.querySelector('.sch-abstract-inner').offsetHeight + PANEL_GAP;
+    }
+
+    // Stack the rows, pushing every row below an open talk down by the
+    // height of its abstract panel; ticks follow the row they label.
+    function layout() {
+      const extras = items.map(extraOf);
+      const tops = [];
+      let y = 0;
+      items.forEach((it, i) => {
+        tops.push(y);
+        it.style.top = y + 'px';
+        const panel = it.querySelector('.sch-abstract');
+        if (panel) panel.style.height = extras[i] + 'px';
+        y += ROW_PX + extras[i];
+      });
+      tops.push(y);                      // the end-of-day tick
+      ticks.forEach(t => { t.style.top = tops[+t.dataset.row] + 'px'; });
+      const total = y;
+      ruler.style.height = total + 'px';
+      blocks.style.height = total + 'px';
+    }
+    layout();
+    // Enable the slide transitions only after the first layout.
+    requestAnimationFrame(() => tape.classList.add('sch-animated'));
+
+    function setOpen(it, open) {
+      const card = it.querySelector('.sch-card');
+      const panel = it.querySelector('.sch-abstract');
+      if (!panel) return;
+      card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.classList.toggle('sch-open', open);
+    }
+
+    items.filter(it => it.classList.contains('sch-expandable')).forEach(it => {
+      const card = it.querySelector('.sch-card');
+      const toggle = () => { setOpen(it, card.getAttribute('aria-expanded') !== 'true'); layout(); };
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+
+    // Text reflows with the width, so re-measure open panels on resize.
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(layout);
     });
 
     // Fill in per-track counts so the filter bar doubles as a tally.
@@ -2108,7 +2310,9 @@
         const show = filter === 'all' || it.dataset.type === filter;
         it.classList.toggle('sch-hide', !show);
         if (show) visible.push(it);
+        else setOpen(it, false);          // don't leave a gap for a hidden open panel
       });
+      layout();
       stagger(visible);
     }
 
