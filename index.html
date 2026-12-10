@@ -447,6 +447,7 @@
     /* ---- About + gap side-by-side ---- */
     .about .about-text p { font-size: 16px; }
     .about .about-cta { margin-top: 18px; margin-bottom: 0; }
+    #challenge .about-cta { text-align: center; }
     .gap-panel { background: linear-gradient(160deg, #f7f6fe, #efeaff); border: 1px solid #e4ddf7; border-radius: 20px; padding: 24px 22px; height: 100%; }
     .gap-panel h3 { font-size: 18px; margin: 0 0 16px; text-align: left; }
     .stat-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; color: #fff; margin-bottom: 10px; }
@@ -971,6 +972,7 @@
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#challenge">Challenge</a></li>
           <li><a href="#overview">About</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#schedule">Schedule</a></li>
@@ -978,7 +980,6 @@
           <li><a href="#cfp">Call for Papers</a></li>
           <li><a href="#organizers">Organizers</a></li>
           <li><a href="#venue">Venue</a></li>
-          <li><a href="#challenge">Challenge</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#acknowledgements">Acknowledgements</a></li>
         </ul>
@@ -1034,6 +1035,27 @@
       </div>
     </section>
 
+    <section id="challenge" class="overview section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2><i class="bi bi-trophy"></i>The BabyVLM Challenge</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <p>
+          Alongside this workshop, we are also organizing the <strong>BabyVLM Challenge</strong>&mdash;a shared task
+          focused on developmentally plausible, sample-efficient vision&ndash;language modeling.
+          Full details, datasets, and timelines are on the challenge website.
+        </p>
+
+        <p class="about-cta"><a class="cta-btn" href="https://gong-bu-lab.github.io/babyvlm-challenge/" target="_blank" rel="noopener">BabyVLM Challenge <i class="bi bi-arrow-right"></i></a></p>
+
+      </div>
+
+    </section>
+
     <section class="hostbar" data-aos="fade-up">
       <div class="container">
         <div class="hostbar-grid">
@@ -1042,8 +1064,8 @@
             <img src="assets/img/neurips-logo.svg" alt="NeurIPS 2026" class="neurips-mark">
           </a>
           <span class="host-divider"></span>
-          <div class="host-item" style="align-items:flex-start;">
-            <span class="host-label" style="padding-top:14px;">In partnership with</span>
+          <div class="host-item">
+            <span class="host-label">In partnership with</span>
             <div class="host-partner-stack">
               <a href="https://babylm.github.io/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
                 <span class="host-babylm"><img src="https://babylm.github.io/images/pacifier.png" alt="BabyLM logo"> the BabyLM Challenge</span>
@@ -1944,27 +1966,6 @@
             </div>
           </div>
         </div>
-
-      </div>
-
-    </section>
-
-    <section id="challenge" class="overview section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2><i class="bi bi-trophy"></i>The BabyVLM Challenge</h2>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <p>
-          Alongside this workshop, we are also organizing the <strong>BabyVLM Challenge</strong>&mdash;a shared task
-          focused on developmentally plausible, sample-efficient vision&ndash;language modeling.
-          Full details, datasets, and timelines are on the challenge website.
-        </p>
-
-        <p class="about-cta"><a class="cta-btn" href="https://gong-bu-lab.github.io/babyvlm-challenge/" target="_blank" rel="noopener">BabyVLM Challenge <i class="bi bi-arrow-right"></i></a></p>
 
       </div>
 
